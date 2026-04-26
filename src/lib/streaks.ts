@@ -1,6 +1,8 @@
 function subtractDays(date: string, days: number): string {
-  const currentDate = new Date(`${date}T00:00:00`);
-  currentDate.setDate(currentDate.getDate() - days);
+  const [year, month, day] = date.split("-").map(Number);
+
+  const currentDate = new Date(Date.UTC(year, month - 1, day));
+  currentDate.setUTCDate(currentDate.getUTCDate() - days);
 
   return currentDate.toISOString().slice(0, 10);
 }
