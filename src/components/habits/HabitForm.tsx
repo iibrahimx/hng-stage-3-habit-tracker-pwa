@@ -76,6 +76,7 @@ export default function HabitForm({
           <textarea
             data-testid="habit-description-input"
             value={description}
+            rows={4}
             onChange={(e) => setDescription(e.target.value)}
             className="mt-2 w-full rounded-xl border border-[#d0d5dd] px-3 py-2 text-sm"
             placeholder="Describe your habit"
@@ -90,7 +91,7 @@ export default function HabitForm({
             data-testid="habit-frequency-select"
             value="daily"
             disabled
-            className="mt-2 w-full rounded-xl border border-[#d0d5dd] px-3 py-2 text-sm"
+            className="mt-2 w-full rounded-xl border border-[#d0d5dd] bg-gray-50 cursor-not-allowed text-gray-500 text-sm px-3 py-2"
           >
             <option value="daily">Daily</option>
           </select>
@@ -101,7 +102,7 @@ export default function HabitForm({
         <button
           data-testid="habit-save-button"
           type="submit"
-          className="rounded-xl bg-[#066735] px-4 py-2 text-sm font-semibold text-white"
+          className="rounded-xl bg-[#066735] font-mono font-bold px-4 py-2 text-sm text-white cursor-pointer transition-transform duration-300 hover:-translate-y-1"
         >
           {submitLabel}
         </button>
@@ -110,7 +111,7 @@ export default function HabitForm({
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-xl border border-[#d0d5dd] px-4 py-2 text-sm font-semibold text-[#123524]"
+            className="rounded-xl font-mono border border-[#d0d5dd] px-4 py-2 text-sm font-semibold text-[#123524] cursor-pointer transition-transform duration-300 hover:bg-[#123524] hover:text-white hover:-translate-y-1"
           >
             Cancel
           </button>

@@ -53,7 +53,7 @@ export default function HabitCard({
             data-testid={`habit-complete-${slug}`}
             type="button"
             onClick={() => onToggleComplete(habit)}
-            className="rounded-xl bg-[#066735] px-3 py-2 text-sm font-semibold text-white"
+            className="rounded-xl bg-[#066735] px-3 py-2 font-mono font-bold text-sm text-white cursor-pointer transition-transform duration-300 hover:-translate-y-1"
           >
             {isCompletedToday ? "Unmark" : "Complete"}
           </button>
@@ -62,7 +62,7 @@ export default function HabitCard({
             data-testid={`habit-edit-${slug}`}
             type="button"
             onClick={() => onEdit(habit)}
-            className="rounded-xl border border-[#d0d5dd] px-3 py-2 text-sm font-semibold text-[#123524]"
+            className="rounded-xl font-mono border border-[#d0d5dd] px-3 py-2 text-sm font-semibold text-[#123524] cursor-pointer transition-transform duration-300 hover:bg-[#123524] hover:text-white hover:-translate-y-1"
           >
             Edit
           </button>
@@ -71,7 +71,7 @@ export default function HabitCard({
             data-testid={`habit-delete-${slug}`}
             type="button"
             onClick={() => onDelete(habit)}
-            className="rounded-xl border border-red-200 px-3 py-2 text-sm font-semibold text-red-600"
+            className="rounded-xl font-mono border border-red-200 px-3 py-2 text-sm font-semibold text-red-600 cursor-pointer transition-transform duration-300 hover:bg-red-600 hover:text-white hover:-translate-y-1"
           >
             Delete
           </button>
