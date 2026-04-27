@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { getCurrentSession } from "@/lib/auth";
 
@@ -8,10 +8,26 @@ type ProtectedRouteProps = {
   children: React.ReactNode;
 };
 
+function subscribeToSession() {
+  return () => {};
+}
+
+function getSessionSnapshot() {
+  return getCurrentSession();
+}
+
+function getServerSessionSnapshot() {
+  return null;
+}
+
 export default function ProtectedRoute({ children }: ProtectedRouteProps) {
   const router = useRouter();
 
-  const session = getCurrentSession();
+  const session = useSyncExternalStore(
+    subscribeToSession,
+    getSessionSnapshot,
+    getServerSessionSnapshot,
+  );
 
   useEffect(() => {
     if (!session) {
