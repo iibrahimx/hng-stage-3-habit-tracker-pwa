@@ -57,7 +57,7 @@ export default function SignupForm() {
       <button
         data-testid="auth-signup-submit"
         type="submit"
-        className="bg-green-600 text-white rounded-lg p-2 cursor-pointer transition-transform duration-300 hover:-translate-y-1"
+        className="bg-green-600 font-mono font-bold text-white rounded-lg p-2 cursor-pointer transition-transform duration-300 hover:-translate-y-1"
       >
         Sign Up
       </button>
