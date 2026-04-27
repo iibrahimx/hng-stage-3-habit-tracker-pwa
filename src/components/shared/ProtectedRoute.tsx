@@ -2,7 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
-import { getCurrentSession } from "@/lib/auth";
+import { STORAGE_KEYS } from "@/lib/constants";
 
 type ProtectedRouteProps = {
   children: React.ReactNode;
@@ -13,7 +13,7 @@ function subscribeToSession() {
 }
 
 function getSessionSnapshot() {
-  return getCurrentSession();
+  return window.localStorage.getItem(STORAGE_KEYS.session);
 }
 
 function getServerSessionSnapshot() {
@@ -23,19 +23,19 @@ function getServerSessionSnapshot() {
 export default function ProtectedRoute({ children }: ProtectedRouteProps) {
   const router = useRouter();
 
-  const session = useSyncExternalStore(
+  const sessionSnapshot = useSyncExternalStore(
     subscribeToSession,
     getSessionSnapshot,
     getServerSessionSnapshot,
   );
 
   useEffect(() => {
-    if (!session) {
+    if (!sessionSnapshot) {
       router.replace("/login");
     }
-  }, [router, session]);
+  }, [router, sessionSnapshot]);
 
-  if (!session) {
+  if (!sessionSnapshot) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#f7f9f4]">
         <p className="text-sm text-[#667085]">Checking session...</p>
