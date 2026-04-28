@@ -3,7 +3,7 @@
   "short_name": "HT",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f9f4",
+  "background_color": "#84b2b3",
   "theme_color": "#066735",
   "icons": [
     {

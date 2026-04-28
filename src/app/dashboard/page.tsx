@@ -84,7 +84,7 @@ function DashboardContent() {
       completions: [],
     };
 
-    const updatedHabits = [...getHabits(), newHabit];
+    const updatedHabits = [newHabit, ...getHabits()];
 
     syncHabits(updatedHabits);
     setShowForm(false);
