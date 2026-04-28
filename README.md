@@ -58,7 +58,7 @@ hng-stage-3-habit-tracker-pwa
 │   │   │   └── page.tsx
 │   │   ├── signup/
 │   │   │   └── page.tsx
-│   │   ├── global.css
+│   │   ├── globals.css
 │   │   ├── layout.tsx
 │   │   └── page.tsx
 │   ├── components/
@@ -105,7 +105,7 @@ hng-stage-3-habit-tracker-pwa
 ├── postcss.config.mjs
 ├── README.md
 ├── tsconfig.json
-└── vite.config.ts
+└── vitest.config.ts
 ```
 
 ---
@@ -117,7 +117,7 @@ Make sure you have Node.js (v18 or later) installed.
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/hng-stage-3-habit-tracker-pwa.git
+git clone https://github.com/iibrahimx/hng-stage-3-habit-tracker-pwa.git
 ```
 
 2. Navigate into the project folder:
