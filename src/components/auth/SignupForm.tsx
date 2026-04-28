@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signup } from "@/lib/auth";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function SignupForm() {
   const router = useRouter();
@@ -10,6 +11,8 @@ export default function SignupForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
+
+  const [showPassword, setShowPassword] = useState(false);
 
   function handleSubmit(e: React.SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -41,15 +44,23 @@ export default function SignupForm() {
         />
       </div>
 
-      <div>
+      <div className="relative">
         <label>Password</label>
         <input
           data-testid="auth-signup-password"
-          type="password"
+          type={showPassword ? "text" : "password"}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="border p-2 w-full"
+          className="border p-2 w-full pr-10"
         />
+
+        <button
+          type="button"
+          onClick={() => setShowPassword((prev) => !prev)}
+          className="absolute right-3 top-1/2 translate-y-1 text-gray-500 cursor-pointer"
+        >
+          {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+        </button>
       </div>
 
       {error && <p className="text-red-500">{error}</p>}
@@ -57,7 +68,7 @@ export default function SignupForm() {
       <button
         data-testid="auth-signup-submit"
         type="submit"
-        className="bg-green-600 font-mono font-bold text-white rounded-lg p-2 cursor-pointer transition-transform duration-300 hover:-translate-y-1"
+        className="bg-[#066735] font-mono font-bold text-white rounded-lg p-2 cursor-pointer transition-transform duration-300 hover:-translate-y-1"
       >
         Sign Up
       </button>

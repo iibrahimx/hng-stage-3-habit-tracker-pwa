@@ -158,13 +158,6 @@ function DashboardContent() {
                 Habit Tracker
               </p>
             </div>
-
-            <h1 className="mt-2 text-2xl font-bold text-[#123524]">
-              Your Dashboard
-            </h1>
-            <p className="mt-2 text-sm text-[#667085]">
-              Track your daily habits and build consistent streaks.
-            </p>
           </div>
 
           <button
@@ -176,6 +169,17 @@ function DashboardContent() {
             Log out
           </button>
         </header>
+
+        <section className="mx-auto flex max-w-5xl flex-col gap-6 transition-all duration-300 ease-in-out transform hover:-translate-y-1 hover:scale-105 hover:shadow-lg bg-[#123524] p-6 rounded-lg shadow-md">
+          <div className="flex flex-col justify-center items-center bg-[#f4f1f1] px-4 py-2 border-2 border-[#84b2b3]">
+            <h1 className="mt-2 text-2xl font-bold text-[#123524]">
+              Your Dashboard
+            </h1>
+            <p className="mt-2 text-sm text-[#667085]">
+              Track your daily habits and build consistent streaks.
+            </p>
+          </div>
+        </section>
 
         {!showForm && !editingHabit && (
           <button
