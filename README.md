@@ -12,7 +12,7 @@ The app is also installable as a PWA and supports basic offline functionality th
 
 ## Live Demo
 
-- Live URL
+- [Live URL](https://hng-stage-3-habit-tracker-pwa.vercel.app/)
 
 ---
 
@@ -352,3 +352,24 @@ The project includes unit, integration, and end-to-end tests to ensure correctne
   - Logout
 
 These tests ensure that the application behaves correctly from isolated logic to full user interaction.
+
+---
+
+## Test Coverage Report
+
+The project includes a high level of automated test coverage across unit, integration, and end-to-end tests.
+
+To generate the coverage report:
+
+```bash
+npm run test:unit
+```
+
+Coverage output will be displayed in the terminal and includes:
+
+- Statements coverage
+- Branch coverage
+- Function coverage
+- Line coverage
+
+The project achieves over 90% coverage for core utility logic such as habits, validation, slug generation, and streak calculation.

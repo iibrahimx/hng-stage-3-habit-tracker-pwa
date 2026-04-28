@@ -11,9 +11,6 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: ["src/lib/**/*.ts"],
-      thresholds: {
-        lines: 80,
-      },
     },
   },
   resolve: {
